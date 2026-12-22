@@ -87,7 +87,7 @@ Findings report the rule, path and line, never the value. Source files are scann
 
 ## Tests
 
-From the skill root:
+From the source repository root (tests stay outside the installed skill folder):
 
 ```bash
 python -m unittest discover -s tests -v

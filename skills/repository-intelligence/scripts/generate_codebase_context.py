@@ -43,7 +43,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 GENERATOR = "repository-intelligence"
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 SCHEMA_VERSION = "2.1"
 
 DEFAULT_OUTPUT = "docs/codebase-context"

@@ -539,7 +539,7 @@
     }
   ],
   "generator": "repository-intelligence",
-  "generator_version": "0.3.1",
+  "generator_version": "0.3.2",
   "nodes": [
     {
       "analysis": "inventory_only",

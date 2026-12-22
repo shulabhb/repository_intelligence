@@ -8,7 +8,7 @@ Record every check with its command, result (`pass`, `fail`, `skipped`, `not_app
 |---|---|---|
 | The optional generator's own tests and synthetic fixtures in temporary directories | Allowed when Python is already installed | Tooling validation only; says nothing about the application |
 | The application's test suite, builds, linters, type-checkers | Only with explicit authorization; never against real services, data, network or credentials | `test_passed` (or failed), with command, commit and date |
-| Historical CI results | Read-only; never re-run without authorization | `ci_reported`, with source, run identifier, date and commit |
+| Historical CI results | Local files only by default; reading an external CI run requires explicit user authorization. Never re-run without authorization | `ci_reported`, with source, run identifier, date and commit |
 | Test files that exist but were not run | Not applicable | `test_present` |
 
 ## Source and scope checks
@@ -31,7 +31,7 @@ Every check works with the agent's own tools. Record it in `manifest.json` with 
 | `mermaid_structure` | Each diagram starts with a known type (`flowchart`, `sequenceDiagram`, ...), and quotes and brackets balance. | `mermaid_structure` |
 | `mermaid_cli` | Only if `mmdc` is installed; otherwise `skipped`. | `mermaid_cli` |
 | `gitleaks` | Only if `gitleaks` is installed; otherwise `skipped`. | `secret_scan_gitleaks` |
-| `scope_diff` | With Git, `git status --porcelain` shows changes only under the output path and ignore files. | final diff below |
+| `scope_diff` | With Git, `git status --porcelain` shows changes only inside the output directory, plus anything the user explicitly authorized. | final diff below |
 
 Secret patterns to search for (regular expressions):
 

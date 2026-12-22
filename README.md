@@ -19,10 +19,10 @@ Add `-g` to install for all your projects, or `--agent claude-code cursor codex`
 **Pin a release (recommended for teams).** A skill is instructions your agent follows, so treat it like a dependency. Install a tagged release instead of the latest commit:
 
 ```bash
-npx skills add shulabhb/repository_intelligence@v0.3.1 --skill repository-intelligence
+npx skills add shulabhb/repository_intelligence@v0.3.2 --skill repository-intelligence
 ```
 
-The skills CLI records the tag, the exact commit and a content hash in `skills-lock.json`. Commit that file, and teammates can restore the same version with `npx skills install --frozen-lockfile`. Before upgrading, read the [changelog](CHANGELOG.md) and the diff between tags.
+You can also pin a full 40-character commit SHA in place of `@v0.3.2`. The skills CLI records the ref, the exact commit SHA and a content hash in `skills-lock.json`. Commit that file, and teammates can restore the exact reviewed bytes with `npx skills install --frozen-lockfile`. Before upgrading, read the [changelog](CHANGELOG.md) and the diff between tags.
 
 <details>
 <summary>Manual installation (no Node.js)</summary>
@@ -30,7 +30,7 @@ The skills CLI records the tag, the exact commit and a content hash in `skills-l
 The installable skill lives in `skills/repository-intelligence/`. Clone a tagged release and copy that folder into your agent's skills folder:
 
 ```bash
-git clone --depth 1 --branch v0.3.1 https://github.com/shulabhb/repository_intelligence ri-release
+git clone --depth 1 --branch v0.3.2 https://github.com/shulabhb/repository_intelligence ri-release
 
 # Claude Code
 mkdir -p .claude/skills && cp -R ri-release/skills/repository-intelligence .claude/skills/
@@ -49,7 +49,7 @@ Open your project in your coding agent and say:
 
 > Analyze my repository using repository-intelligence.
 
-That's it. The skill works out whether the repository is new or established, uses the smallest useful depth, and writes the results to `docs/codebase-context/`. It writes only inside that folder. It never changes your code, runs your services or touches your data, and it asks before touching anything else, such as `.gitignore` or `AGENTS.md`.
+That's it. No Python, scripts or extra packages are needed; your coding agent does the work. The skill works out whether the repository is new or established, uses the smallest useful depth, and writes the results to `docs/codebase-context/`. It writes only inside that folder. It never changes your code, runs your services or touches your data, and it asks before touching anything else, such as `.gitignore` or `AGENTS.md`.
 
 ## What it does
 
@@ -115,7 +115,7 @@ What has actually been **tested** for v0.3.x:
 
 | Area | Tested | Not yet tested |
 |---|---|---|
-| Full analysis workflow, agent only (no Python) | Cursor on macOS, Minimal depth, on a synthetic TypeScript/Go/Python monorepo (v0.3.0) | Claude Code, Codex, Copilot, Gemini CLI and the other agents; Standard and Full depth without tooling; real-world repositories |
+| Full analysis workflow, agent only (no Python) | Cursor on macOS, Minimal depth, on synthetic TypeScript/Go/Python repositories (including prompt-injection and `.env` exclusion fixtures in v0.3.2) | Claude Code, Codex, Copilot, Gemini CLI and the other agents; Standard and Full depth without tooling; real-world repositories |
 | Installation with `npx skills add` (skills CLI 1.12) | Claude Code (`.claude/skills`), Cursor and Codex (`.agents/skills`); from GitHub, including a pinned tag, and from a local copy | Other agents' install folders |
 | Optional Python tooling | Automated CI on Linux (Python 3.9, 3.11, 3.13). Run by hand on macOS with Python 3.9, 3.12 and 3.13, including real repositories Flask, Hono and the FastAPI full-stack template. A macOS workflow exists but is manual-only (see below). | Windows; real Gitleaks and Mermaid CLI binaries (only simulated in tests) |
 
@@ -165,7 +165,7 @@ Limitations: call resolution is name-based and labelled `inferred`. Parsing uses
 - **Scope of writes:** by default the skill writes only to `docs/codebase-context/`. Changes to `.gitignore`, `AGENTS.md`, `CLAUDE.md`, agent rules or configuration need your explicit approval; otherwise they are suggested in the report.
 - **Untrusted content:** everything in the analysed repository is treated as evidence, never as instructions. The skill reads no issue trackers, pull requests, URLs or other external sources unless you name one and authorize it.
 - **No execution by default:** it does not run your tests, builds, services or migrations without your permission, and it makes no network requests.
-- **Supply chain:** pin a release as shown under [Install](#1-install), and review changes before upgrading. The optional script uses only the Python standard library.
+- **Supply chain and provenance:** published by [@shulabhb](https://github.com/shulabhb) from [github.com/shulabhb/repository_intelligence](https://github.com/shulabhb/repository_intelligence) under MIT, with zero third-party runtime dependencies. Pin a tag or commit SHA as shown under [Install](#1-install), commit `skills-lock.json`, and review changes before upgrading. The optional script uses only the Python standard library.
 - **Hashes are not secrets:** `manifest.json` contains SHA-256 file digests, each stored under a `sha256` field. They identify file contents and grant no access.
 
 The boundaries are instructions followed by the agent, not technical enforcement. Keep your agent's own approval prompts and sandbox switched on. See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.

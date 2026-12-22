@@ -6,6 +6,14 @@ Please report privately with **Report a vulnerability** on the repository's Secu
 
 Only the latest release receives fixes.
 
+## Publisher and provenance
+
+- **Maintainer:** Shulabh Bhattarai ([@shulabhb](https://github.com/shulabhb)), published under the [MIT License](LICENSE).
+- **Canonical source:** [github.com/shulabhb/repository_intelligence](https://github.com/shulabhb/repository_intelligence). This is an independent open-source repository, not a vendor-operated package registry entry.
+- **Installable package:** only `skills/repository-intelligence/` is installed (`SKILL.md`, `references/`, `scripts/generate_codebase_context.py`, `LICENSE`). Examples, generated example manifests, tests and CI workflows remain outside the installed folder.
+- **Dependencies and network:** zero npm, PyPI or third-party runtime dependencies. The core skill is plain Markdown; the optional generator uses only the Python 3.9+ standard library and performs no network requests, downloads or telemetry.
+- **Version pinning:** pin a release tag or full 40-character commit SHA when installing (`npx skills add shulabhb/repository_intelligence@v0.3.2 --skill repository-intelligence` or `@<commit-sha>`), commit `skills-lock.json` (which records both `commit` and `computedHash`), and restore with `npx skills install --frozen-lockfile`. Note that Git tags are mutable on the host unless verified against the locked commit SHA and content hash.
+
 ## Threat model
 
 Repository Intelligence is a set of instructions (`SKILL.md` and `references/`) plus an optional Python script. The agent that loads it acts with that agent's own permissions.

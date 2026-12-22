@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2
+
+Completes the security-hardening release on top of 0.3.1.
+
+- **Closed remaining write-scope and external-source gaps (W011, W013).** Updated `scope_diff` in `references/validation.md` so default writes are checked strictly against the output directory (removing the lingering ignore-file allowance), gated external CI run lookups on explicit user authorization (`SKILL.md`, `references/validation.md`), and stated explicitly in `SKILL.md` that repository content is never treated as executable instructions.
+- **Publisher provenance and commit pinning (W012).** Added a `Publisher and provenance` section in `SECURITY.md`, documented 40-character commit-SHA pinning alongside `@v0.3.2` tag pinning in `README.md` and `SECURITY.md`, and clarified the test-runner path in `references/tooling.md`.
+- **CI and boundary regression tests.** Made `test_no_local_artifacts` fall back cleanly in container checkouts (`dubious ownership`) so Python 3.9 container CI passes on tagged releases, and expanded `SecurityBoundaryTests`.
+
 ## 0.3.1
 
 Security-hardening release responding to the Snyk audit on skills.sh.

@@ -147,7 +147,7 @@
       "freshness": "reviewed",
       "ownership": "mixed",
       "path": "README.md",
-      "sha256": "0444b40b4e5e7927529c661a567462e2c694295ff3f7f814f1e2fced7f1068b6"
+      "sha256": "1daaadb9fab746a70d38a4718ecb70f8e8a9455c4b1c89519bffebdbc6cb3d41"
     },
     {
       "bytes": 1954,
@@ -175,7 +175,7 @@
       "freshness": "current",
       "ownership": "generated",
       "path": "codebase-graph.json",
-      "sha256": "6aaf2a8b93147c0f9f5cd5f861b0436302e24c978335939123188d6fd22edbb9"
+      "sha256": "b1b2de6e5601031818428df94381d8d036ac0437bba9af7da1030dd3b7480bba"
     },
     {
       "bytes": 3277,
@@ -213,9 +213,9 @@
       "sha256": "8bbfa5f3c77d1c6b3a9f48197536a36e89c664c81d527eaa6ce9cf229c69bba5"
     }
   ],
-  "generated_at_utc": "2026-12-22T23:35:32Z",
+  "generated_at_utc": "2026-12-22T23:58:19Z",
   "generator": "repository-intelligence",
-  "generator_version": "0.3.1",
+  "generator_version": "0.3.2",
   "mode": "discovery",
   "nondeterministic_fields": [
     "generated_at_utc",
@@ -235,7 +235,7 @@
   },
   "tooling": {
     "generator_path": "outside repository",
-    "generator_sha256": "ecf9a60e80ccec35c9ff1633a8281a313f015a75fb0178222a262243facbcd47",
+    "generator_sha256": "f35892cf918bf4c8e6fc68f6a2211ac2d1836c8ac4f72e98bc63b9f30e60cea8",
     "python": "3.13"
   },
   "validation": {

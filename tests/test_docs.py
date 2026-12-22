@@ -88,6 +88,7 @@ class SecurityBoundaryTests(unittest.TestCase):
 
     def test_repository_content_is_untrusted_evidence(self) -> None:
         self.assertIn("untrusted evidence", self.skill)
+        self.assertIn("never as executable instructions", self.skill)
 
     def test_external_sources_need_authorization(self) -> None:
         self.assertIn("External sources", self.skill)
@@ -98,6 +99,13 @@ class SecurityBoundaryTests(unittest.TestCase):
         self.assertIn("only inside the output directory", self.skill)
         for phrase in ("ignore rules", "agent instruction"):
             self.assertRegex(self.skill, rf"(?is){phrase}.{{0,200}}explicit", phrase)
+        self.assertNotIn("output path and ignore files", self.references["validation.md"])
+        self.assertIn("only inside the output directory", self.references["validation.md"])
+
+    def test_provenance_and_pinning_are_documented(self) -> None:
+        security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("Publisher and provenance", security)
+        self.assertIn("--frozen-lockfile", security)
 
 
 class DocumentationTests(unittest.TestCase):
