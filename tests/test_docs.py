@@ -65,12 +65,17 @@ class SkillStructureTests(unittest.TestCase):
         self.assertIn("MIT License", (REPO_ROOT / "LICENSE").read_text(encoding="utf-8"))
 
     def test_no_local_artifacts(self) -> None:
+        listed = None
         if shutil.which("git") and (REPO_ROOT / ".git").exists():
-            listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-                                    cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+            # Fails in containers where the checkout has another owner ("dubious ownership").
+            proc = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+                                  cwd=REPO_ROOT, capture_output=True, text=True)
+            if proc.returncode == 0:
+                listed = proc.stdout.splitlines()
+        if listed is not None:
             paths = [Path(p) for p in listed]
         else:
-            paths = [p.relative_to(REPO_ROOT) for p in REPO_ROOT.rglob("*")]
+            paths = [p.relative_to(REPO_ROOT) for p in REPO_ROOT.rglob("*") if ".git" not in p.parts]
         junk = [str(p) for p in paths
                 if p.name in (".DS_Store", ".Rhistory", "Thumbs.db") or "exports" in p.parts]
         self.assertEqual(junk, [])
