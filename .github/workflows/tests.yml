@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.9", "3.11", "3.13"]
+        python: ["3.11", "3.13"]
         include:
           - os: macos-latest
             python: "3.13"
@@ -24,5 +24,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  # Oldest supported Python; setup-python no longer ships 3.9 for current Ubuntu runners.
+  test-oldest:
+    name: Python 3.9 in container
+    runs-on: ubuntu-latest
+    container: python:3.9
+    steps:
+      - uses: actions/checkout@v4
       - name: Run tests
         run: python -m unittest discover -s tests -v
