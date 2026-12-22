@@ -107,7 +107,7 @@ What has actually been **tested** for v0.3.0:
 |---|---|---|
 | Full analysis workflow, agent only (no Python) | Cursor on macOS, Minimal depth, on a synthetic TypeScript/Go/Python monorepo | Claude Code, Codex, Copilot, Gemini CLI and the other agents; Standard and Full depth without tooling; real-world repositories |
 | Installation with `npx skills add` | Claude Code (`.claude/skills`), Cursor and Codex (`.agents/skills`), from a local copy | Other agents' install folders |
-| Optional Python tooling | macOS with Python 3.9, 3.12 and 3.13; real repositories Flask, Hono and the FastAPI full-stack template. CI covers Linux (Python 3.9, 3.11, 3.13) and macOS (Python 3.13). | Windows; real Gitleaks and Mermaid CLI binaries (only simulated in tests) |
+| Optional Python tooling | Automated CI on Linux (Python 3.9, 3.11, 3.13). Run by hand on macOS with Python 3.9, 3.12 and 3.13, including real repositories Flask, Hono and the FastAPI full-stack template. A macOS workflow exists but is manual-only (see below). | Windows; real Gitleaks and Mermaid CLI binaries (only simulated in tests) |
 
 If you try it in another agent, please open an issue with what worked and what didn't.
 
@@ -167,7 +167,7 @@ examples/inventory-service/ a small example repository and its snapshot
 python -m unittest discover -s tests -v
 ```
 
-CI runs the same command on Linux (Python 3.9, 3.11, 3.13) and macOS (Python 3.13). After changing the generator, regenerate the example snapshot:
+CI runs the same command automatically on Linux (Python 3.9, 3.11, 3.13); that is what the badge shows. macOS (Python 3.13) is covered by a separate `tests-macos` workflow that you start manually from the Actions tab, because GitHub's macOS runners are often capacity-limited. macOS compatibility was otherwise validated by hand. After changing the generator, regenerate the example snapshot:
 
 ```bash
 python scripts/generate_codebase_context.py --root examples/inventory-service --no-vcs --depth standard
