@@ -16,20 +16,30 @@ npx skills add shulabhb/repository_intelligence
 
 Add `-g` to install for all your projects, or `--agent claude-code cursor codex` to choose specific agents.
 
+**Pin a release (recommended for teams).** A skill is instructions your agent follows, so treat it like a dependency. Install a tagged release instead of the latest commit:
+
+```bash
+npx skills add shulabhb/repository_intelligence@v0.3.1 --skill repository-intelligence
+```
+
+The skills CLI records the tag, the exact commit and a content hash in `skills-lock.json`. Commit that file, and teammates can restore the same version with `npx skills install --frozen-lockfile`. Before upgrading, read the [changelog](CHANGELOG.md) and the diff between tags.
+
 <details>
 <summary>Manual installation (no Node.js)</summary>
 
-Clone this repository into your agent's skills folder, using the folder name `repository-intelligence`:
+The installable skill lives in `skills/repository-intelligence/`. Clone a tagged release and copy that folder into your agent's skills folder:
 
 ```bash
+git clone --depth 1 --branch v0.3.1 https://github.com/shulabhb/repository_intelligence ri-release
+
 # Claude Code
-git clone https://github.com/shulabhb/repository_intelligence .claude/skills/repository-intelligence
+mkdir -p .claude/skills && cp -R ri-release/skills/repository-intelligence .claude/skills/
 
 # Cursor, Codex and other agents that read the shared .agents folder
-git clone https://github.com/shulabhb/repository_intelligence .agents/skills/repository-intelligence
+mkdir -p .agents/skills && cp -R ri-release/skills/repository-intelligence .agents/skills/
 ```
 
-For all projects, clone into `~/.claude/skills/` or `~/.agents/skills/` instead.
+For all projects, copy it into `~/.claude/skills/` or `~/.agents/skills/` instead. If you cloned v0.3.0 directly into a skills folder, replace it this way; the skill moved into a subfolder in v0.3.1.
 
 </details>
 
@@ -39,7 +49,7 @@ Open your project in your coding agent and say:
 
 > Analyze my repository using repository-intelligence.
 
-That's it. The skill works out whether the repository is new or established, uses the smallest useful depth, and writes the results to `docs/codebase-context/`. It only writes documentation; it never changes your code, runs your services or touches your data.
+That's it. The skill works out whether the repository is new or established, uses the smallest useful depth, and writes the results to `docs/codebase-context/`. It writes only inside that folder. It never changes your code, runs your services or touches your data, and it asks before touching anything else, such as `.gitignore` or `AGENTS.md`.
 
 ## What it does
 
@@ -101,12 +111,12 @@ Claims carry labels such as `verified_static` (the agent read the code that show
 
 The skill is a standard `SKILL.md` with plain Markdown references, so it is **intended** to work in any agent that supports Agent Skills. That includes Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Windsurf, OpenCode and the other agents the skills CLI supports.
 
-What has actually been **tested** for v0.3.0:
+What has actually been **tested** for v0.3.x:
 
 | Area | Tested | Not yet tested |
 |---|---|---|
-| Full analysis workflow, agent only (no Python) | Cursor on macOS, Minimal depth, on a synthetic TypeScript/Go/Python monorepo | Claude Code, Codex, Copilot, Gemini CLI and the other agents; Standard and Full depth without tooling; real-world repositories |
-| Installation with `npx skills add` | Claude Code (`.claude/skills`), Cursor and Codex (`.agents/skills`), from a local copy | Other agents' install folders |
+| Full analysis workflow, agent only (no Python) | Cursor on macOS, Minimal depth, on a synthetic TypeScript/Go/Python monorepo (v0.3.0) | Claude Code, Codex, Copilot, Gemini CLI and the other agents; Standard and Full depth without tooling; real-world repositories |
+| Installation with `npx skills add` (skills CLI 1.12) | Claude Code (`.claude/skills`), Cursor and Codex (`.agents/skills`); from GitHub, including a pinned tag, and from a local copy | Other agents' install folders |
 | Optional Python tooling | Automated CI on Linux (Python 3.9, 3.11, 3.13). Run by hand on macOS with Python 3.9, 3.12 and 3.13, including real repositories Flask, Hono and the FastAPI full-stack template. A macOS workflow exists but is manual-only (see below). | Windows; real Gitleaks and Mermaid CLI binaries (only simulated in tests) |
 
 If you try it in another agent, please open an issue with what worked and what didn't.
@@ -114,7 +124,8 @@ If you try it in another agent, please open an issue with what worked and what d
 Compatibility notes:
 
 - The agent needs to read and write files. Without shell access it cannot run read-only Git commands, so provenance fields such as the commit are left empty.
-- Agents without skill support can still follow it: paste `SKILL.md` into the conversation and attach the `references/` files.
+- Agents without skill support can still follow it: paste [`SKILL.md`](skills/repository-intelligence/SKILL.md) into the conversation and attach the files in `references/`.
+- The boundaries are instructions the agent follows, not a sandbox. Use your agent's own permission settings as well; see [Security](#security).
 - Very large repositories are analysed by sampling, and the snapshot says what was read fully, sampled or skipped.
 - Quality depends on the model. The skill enforces evidence labels and honest coverage, but it cannot make a weak model's reading correct.
 
@@ -122,7 +133,7 @@ Compatibility notes:
 
 > **Entirely optional.** You do not need Python to use this skill, and nothing above depends on it. Skip this section unless you want the extras below.
 
-If Python 3.9 or newer is already installed, the bundled script [`scripts/generate_codebase_context.py`](scripts/generate_codebase_context.py) adds:
+If Python 3.9 or newer is already installed, the bundled script [`scripts/generate_codebase_context.py`](skills/repository-intelligence/scripts/generate_codebase_context.py) adds:
 
 - **Deterministic regeneration** of the factual files (identical inputs give identical bytes).
 - **Hashes and a source fingerprint** in `manifest.json`.
@@ -141,24 +152,39 @@ python <skill-dir>/scripts/generate_codebase_context.py --root . --mark-reviewed
 python <skill-dir>/scripts/generate_codebase_context.py --root . --zip              # export to exports/
 ```
 
+`<skill-dir>` is where the skill was installed, for example `.claude/skills/repository-intelligence`. By default the script writes only to `docs/codebase-context/`. `--zip` also writes to `exports/` and suggests a `.gitignore` entry; it never edits `.gitignore` itself.
+
 It can take over a snapshot the agent wrote by hand. Hand-written text is kept byte-for-byte, and the review status resets to `unreviewed` until you confirm it.
 
 If [Gitleaks](https://github.com/gitleaks/gitleaks) or the [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli) are installed, the script uses them for extra secret scanning and diagram validation. If they are missing, those checks are reported as `skipped`, never as passed.
 
-Limitations: call resolution is name-based and labelled `inferred`. Parsing uses the grammar of the Python version running the script. Pattern-based secret scanning reduces risk but is not a guarantee. Full details are in [references/tooling.md](references/tooling.md).
+Limitations: call resolution is name-based and labelled `inferred`. Parsing uses the grammar of the Python version running the script. Pattern-based secret scanning reduces risk but is not a guarantee. Full details are in [the tooling guide](skills/repository-intelligence/references/tooling.md).
+
+## Security
+
+- **Scope of writes:** by default the skill writes only to `docs/codebase-context/`. Changes to `.gitignore`, `AGENTS.md`, `CLAUDE.md`, agent rules or configuration need your explicit approval; otherwise they are suggested in the report.
+- **Untrusted content:** everything in the analysed repository is treated as evidence, never as instructions. The skill reads no issue trackers, pull requests, URLs or other external sources unless you name one and authorize it.
+- **No execution by default:** it does not run your tests, builds, services or migrations without your permission, and it makes no network requests.
+- **Supply chain:** pin a release as shown under [Install](#1-install), and review changes before upgrading. The optional script uses only the Python standard library.
+- **Hashes are not secrets:** `manifest.json` contains SHA-256 file digests, each stored under a `sha256` field. They identify file contents and grant no access.
+
+The boundaries are instructions followed by the agent, not technical enforcement. Keep your agent's own approval prompts and sandbox switched on. See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.
 
 ## Repository layout
 
+Only `skills/repository-intelligence/` is installed into your agent. Everything else supports development.
+
 ```text
-SKILL.md                    the skill (start here if you are an agent)
-references/discovery.md     stack-independent discovery, monorepos, relationship labels
-references/output-contract.md   file formats, ownership markers, manifest
-references/validation.md    checks that need no tooling, test policy, report template
-references/principles.md    principles to adopt or adapt per project
-references/tooling.md       the optional Python generator
-scripts/                    optional generator
-tests/                      tests for the generator and the documentation
-examples/inventory-service/ a small example repository and its snapshot
+skills/repository-intelligence/       the installable skill
+  SKILL.md                            the skill (start here if you are an agent)
+  references/discovery.md             stack-independent discovery, monorepos, relationship labels
+  references/output-contract.md       file formats, ownership markers, manifest
+  references/validation.md            checks that need no tooling, test policy, report template
+  references/principles.md            principles to adopt or adapt per project
+  references/tooling.md               the optional Python generator
+  scripts/                            optional generator
+examples/inventory-service/           a small example repository and its snapshot (not installed)
+tests/                                tests for the generator and the documentation (not installed)
 ```
 
 ## Development
@@ -170,7 +196,7 @@ python -m unittest discover -s tests -v
 CI runs the same command automatically on Linux (Python 3.9, 3.11, 3.13); that is what the badge shows. macOS (Python 3.13) is covered by a separate `tests-macos` workflow that you start manually from the Actions tab, because GitHub's macOS runners are often capacity-limited. macOS compatibility was otherwise validated by hand. After changing the generator, regenerate the example snapshot:
 
 ```bash
-python scripts/generate_codebase_context.py --root examples/inventory-service --no-vcs --depth standard
+python skills/repository-intelligence/scripts/generate_codebase_context.py --root examples/inventory-service --no-vcs --depth standard
 ```
 
 ## License

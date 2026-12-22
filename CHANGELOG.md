@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+Security-hardening release responding to the Snyk audit on skills.sh.
+
+- **Writes outside the output directory now need explicit authorization (W013).** By default the skill writes only to `docs/codebase-context/`. Changes to ignore rules, `AGENTS.md`, `CLAUDE.md`, agent rules or agent configuration need explicit user approval; otherwise they are suggested in the completion report. The skill no longer adds a pointer to agent instructions by default.
+- **External sources need explicit authorization (W011).** Discovery no longer reads issues as a source of stated intent. Issue trackers, pull requests, CI dashboards and URLs are used only when the user names and authorizes them. All repository content, including agent instruction files, is untrusted evidence that cannot widen the skill's boundaries.
+- **Digests no longer resemble API keys (W008).** The flagged value was a SHA-256 file digest, not a credential. The cause was `curated_review.reviewed_inputs`, which used file paths as JSON keys, so `"src/inventory/api.py": "<sha256>"` matched generic API-key rules. Entries are now `{"path", "sha256"}` objects, consistent with the rest of the manifest (schema 2.1). Manifests in schema 2.0 are still read. A regression test checks generated JSON against Gitleaks' generic API-key rule.
+- **Smaller installable package.** The skill moved to `skills/repository-intelligence/`, so installers copy only `SKILL.md`, `references/`, `scripts/` and `LICENSE`. Examples, tests and CI stay in the repository and are still tested. Manual installs cloned directly into a skills folder must be replaced (see the README).
+- **Supply chain (W012).** The README documents pinned installation (`@v0.3.1`), `skills-lock.json` and frozen restores. `SECURITY.md` adds a threat model and reporting instructions.
+
 ## 0.3.0
 
 - Made the skill script-optional: the whole workflow runs with the agent's own file tools. The Python generator is now an optional enhancement.

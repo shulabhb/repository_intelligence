@@ -26,7 +26,7 @@ Optional generator only:
   codebase-graph.json                    standard  generated  files, symbols, imports, calls, routes
   diagrams/component-dependencies.mmd    standard  generated  Python import graph
   generator-config.json                  optional  curated    exclusions and limits
-exports/                                 gitignored ZIP exports
+exports/                                 ZIP exports, only when requested (suggest a .gitignore entry; add it only with authorization)
 ```
 
 Paths can follow repository conventions. Record any mapping in the curated part of `README.md`. Additional `.md` or `.mmd` files for a domain (for example a billing pipeline or a build system) are welcome when the evidence supports them.
@@ -52,7 +52,7 @@ Agent-written shape (keys may appear in any order):
 {
   "generator": "repository-intelligence",
   "producer": "agent",
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "repository": "safe-slug",
   "mode": "discovery",
   "depth": "minimal",

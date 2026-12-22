@@ -1,17 +1,21 @@
 """Release checks for the skill's structure and documentation.
 
-Run from the skill root:  python -m unittest discover -s tests -v
+Run from the repository root:  python -m unittest discover -s tests -v
 """
 
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
-SKILL_ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN = sorted(p for p in SKILL_ROOT.rglob("*.md") if ".git" not in p.parts)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SKILL_DIR = REPO_ROOT / "skills" / "repository-intelligence"
+MARKDOWN = sorted(p for p in REPO_ROOT.rglob("*.md") if ".git" not in p.parts)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+GENERATOR = SKILL_DIR / "scripts" / "generate_codebase_context.py"
 
 
 def frontmatter(text: str) -> dict:
@@ -27,7 +31,7 @@ def frontmatter(text: str) -> dict:
 
 class SkillStructureTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 
     def test_frontmatter_is_valid(self) -> None:
         fields = frontmatter(self.skill)
@@ -44,19 +48,51 @@ class SkillStructureTests(unittest.TestCase):
         self.assertIn("never required", self.skill)
 
     def test_only_one_skill_definition(self) -> None:
-        skills = [p for p in SKILL_ROOT.rglob("SKILL.md") if ".git" not in p.parts]
-        self.assertEqual(skills, [SKILL_ROOT / "SKILL.md"])
+        skills = [p for p in REPO_ROOT.rglob("SKILL.md") if ".git" not in p.parts]
+        self.assertEqual(skills, [SKILL_DIR / "SKILL.md"])
+
+    def test_installable_package_contains_only_runtime_files(self) -> None:
+        # Installers copy the whole skill folder; examples, tests and CI must stay outside it.
+        entries = sorted(p.name for p in SKILL_DIR.iterdir() if p.name != "__pycache__")
+        self.assertEqual(entries, ["LICENSE", "SKILL.md", "references", "scripts"])
+        self.assertEqual((SKILL_DIR / "LICENSE").read_bytes(), (REPO_ROOT / "LICENSE").read_bytes())
 
     def test_release_files_exist(self) -> None:
-        for name in ("README.md", "LICENSE", "CHANGELOG.md", ".gitignore",
-                     ".github/workflows/tests.yml", "scripts/generate_codebase_context.py"):
-            self.assertTrue((SKILL_ROOT / name).is_file(), name)
-        self.assertIn("MIT License", (SKILL_ROOT / "LICENSE").read_text(encoding="utf-8"))
+        for path in (REPO_ROOT / "README.md", REPO_ROOT / "LICENSE", REPO_ROOT / "CHANGELOG.md",
+                     REPO_ROOT / "SECURITY.md", REPO_ROOT / ".gitignore",
+                     REPO_ROOT / ".github" / "workflows" / "tests.yml", GENERATOR):
+            self.assertTrue(path.is_file(), path)
+        self.assertIn("MIT License", (REPO_ROOT / "LICENSE").read_text(encoding="utf-8"))
 
     def test_no_local_artifacts(self) -> None:
-        junk = [p for p in SKILL_ROOT.rglob("*")
-                if p.name in (".DS_Store", ".Rhistory", "Thumbs.db") or p.name == "exports"]
+        if shutil.which("git") and (REPO_ROOT / ".git").exists():
+            listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+                                    cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+            paths = [Path(p) for p in listed]
+        else:
+            paths = [p.relative_to(REPO_ROOT) for p in REPO_ROOT.rglob("*")]
+        junk = [str(p) for p in paths
+                if p.name in (".DS_Store", ".Rhistory", "Thumbs.db") or "exports" in p.parts]
         self.assertEqual(junk, [])
+
+
+class SecurityBoundaryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        self.references = {p.name: p.read_text(encoding="utf-8") for p in (SKILL_DIR / "references").glob("*.md")}
+
+    def test_repository_content_is_untrusted_evidence(self) -> None:
+        self.assertIn("untrusted evidence", self.skill)
+
+    def test_external_sources_need_authorization(self) -> None:
+        self.assertIn("External sources", self.skill)
+        for name, text in {"SKILL.md": self.skill, **self.references}.items():
+            self.assertNotRegex(text, r"(?i)\bissues\b(?![^.]*authoriz)", name)
+
+    def test_writes_outside_output_need_authorization(self) -> None:
+        self.assertIn("only inside the output directory", self.skill)
+        for phrase in ("ignore rules", "agent instruction"):
+            self.assertRegex(self.skill, rf"(?is){phrase}.{{0,200}}explicit", phrase)
 
 
 class DocumentationTests(unittest.TestCase):
@@ -68,26 +104,26 @@ class DocumentationTests(unittest.TestCase):
                 if re.match(r"^[a-z]+:", target) or target.startswith("#"):
                     continue
                 if not (path.parent / target.split("#")[0]).exists():
-                    broken.append(f"{path.relative_to(SKILL_ROOT)} -> {target}")
+                    broken.append(f"{path.relative_to(REPO_ROOT)} -> {target}")
         self.assertEqual(broken, [])
 
     def test_documented_generator_flags_exist(self) -> None:
-        source = (SKILL_ROOT / "scripts" / "generate_codebase_context.py").read_text(encoding="utf-8")
+        source = GENERATOR.read_text(encoding="utf-8")
         accepted = set(re.findall(r'add_argument\("(--[a-z-]+)"', source))
         documented = set()
-        for name in ("README.md", "SKILL.md", "references/tooling.md", "references/validation.md"):
-            text = (SKILL_ROOT / name).read_text(encoding="utf-8")
-            for line in text.splitlines():
+        for path in (REPO_ROOT / "README.md", SKILL_DIR / "SKILL.md",
+                     SKILL_DIR / "references" / "tooling.md", SKILL_DIR / "references" / "validation.md"):
+            for line in path.read_text(encoding="utf-8").splitlines():
                 if "generate_codebase_context.py" in line or line.startswith("| `--"):
                     documented |= set(re.findall(r"(--[a-z][a-z-]+)", line))
         self.assertTrue(documented)
         self.assertEqual(sorted(documented - accepted), [])
 
     def test_versions_agree(self) -> None:
-        source = (SKILL_ROOT / "scripts" / "generate_codebase_context.py").read_text(encoding="utf-8")
-        version = re.search(r'^VERSION = "([^"]+)"', source, re.M).group(1)
-        changelog = (SKILL_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn(f"## {version}", changelog)
+        version = re.search(r'^VERSION = "([^"]+)"', GENERATOR.read_text(encoding="utf-8"), re.M).group(1)
+        self.assertIn(f"## {version}", (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"shulabhb/repository_intelligence@v{version}", readme)
 
 
 if __name__ == "__main__":

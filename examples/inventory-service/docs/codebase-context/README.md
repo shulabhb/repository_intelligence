@@ -7,7 +7,7 @@
 
 | Field | Value |
 |---|---|
-| Generator | repository-intelligence 0.3.0 |
+| Generator | repository-intelligence 0.3.1 |
 | Depth | standard |
 | Mode | discovery |
 | Source commit | none (not analysed as a Git repository) |

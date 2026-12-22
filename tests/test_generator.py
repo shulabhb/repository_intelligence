@@ -1,13 +1,16 @@
-"""Tests for scripts/generate_codebase_context.py using synthetic fixtures only.
+"""Tests for skills/repository-intelligence/scripts/generate_codebase_context.py using synthetic fixtures only.
 
-Run from the skill root:  python -m unittest discover -s tests -v
+Run from the repository root:  python -m unittest discover -s tests -v
 """
 
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
+import math
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -19,8 +22,8 @@ import zipfile
 from pathlib import Path
 from typing import Dict, Optional
 
-SKILL_ROOT = Path(__file__).resolve().parents[1]
-GENERATOR = SKILL_ROOT / "scripts" / "generate_codebase_context.py"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+GENERATOR = REPO_ROOT / "skills" / "repository-intelligence" / "scripts" / "generate_codebase_context.py"
 OUT = "docs/codebase-context"
 
 # Fake credentials are assembled at runtime so this file never contains them literally.
@@ -410,6 +413,53 @@ class CuratedPreservationTests(GeneratorTestCase):
         self.assertEqual(self.check(self.manifest(root), "curated_references")["status"], "fail")
 
 
+# Gitleaks' generic-api-key rule (keyword list as published), used to keep digests from reading as credentials.
+GENERIC_API_KEY = re.compile(
+    r"""(?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|passw(?:or)?d|secret|token)"""
+    r"""(?:[ \t\w.-]{0,20})[\s'"]{0,3}(?:=|>|:{1,3}=|\|\||:|=>|\?=|,)[\x60'"\s=]{0,5}"""
+    r"""([\w.=-]{10,150}|[a-z0-9][a-z0-9+/]{11,}={0,3})(?:[\x60'"\s;]|\\[nr]|$)""")
+
+
+def entropy(text: str) -> float:
+    counts = collections.Counter(text)
+    return -sum(n / len(text) * math.log2(n / len(text)) for n in counts.values())
+
+
+class ManifestDigestTests(GeneratorTestCase):
+    FILES = {**PY_APP, "src/app/api.py": "x = 1\n", "src/auth/token_store.py": "y = 2\n",
+             "config/secret_rotation.md": "# Rotation\n"}
+
+    def test_digests_are_labelled_and_not_mistaken_for_api_keys(self) -> None:
+        root = self.repo(self.FILES)
+        self.run_gen(root, "--no-vcs", "--depth", "standard")
+        (root / OUT / "architecture.md").write_text("# Architecture\n\n`src/app/api.py` is a stub.\n")
+        self.assertEqual(self.run_gen(root, "--no-vcs", "--depth", "standard", "--mark-reviewed").returncode, 0)
+        reviewed = self.manifest(root)["curated_review"]["reviewed_inputs"]
+        self.assertIsInstance(reviewed, list)
+        self.assertIn({"path": "src/app/api.py", "sha256": hashlib.sha256(b"x = 1\n").hexdigest()}, reviewed)
+        for path in sorted((root / OUT).rglob("*.json")):
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                for match in GENERIC_API_KEY.finditer(line):
+                    self.assertLessEqual(entropy(match.group(1)), 3.5, f"{path.name}:{number}: {line.strip()}")
+
+    def test_path_keyed_digests_from_schema_2_0_are_still_read(self) -> None:
+        root = self.repo(self.FILES)
+        self.run_gen(root, "--no-vcs", "--depth", "standard")
+        (root / OUT / "architecture.md").write_text("# Architecture\n\n`src/app/api.py` is a stub.\n")
+        self.run_gen(root, "--no-vcs", "--depth", "standard", "--mark-reviewed")
+        manifest_path = root / OUT / "manifest.json"
+        manifest = self.manifest(root)
+        review = manifest["curated_review"]
+        review["reviewed_inputs"] = {e["path"]: e["sha256"] for e in review["reviewed_inputs"]}
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        (root / "src/app/api.py").write_text("x = 2\n")
+        self.run_gen(root, "--no-vcs", "--depth", "standard")
+        review = self.manifest(root)["curated_review"]
+        self.assertEqual(review["changed_inputs_since_review"]["modified"], ["src/app/api.py"])
+        self.assertEqual(review["stale_files"], ["architecture.md"])
+        self.assertIsInstance(review["reviewed_inputs"], list)
+
+
 class AgentSnapshotAdoptionTests(GeneratorTestCase):
     """A snapshot written by an agent without tooling must be adoptable by the generator."""
 
@@ -592,7 +642,7 @@ class GitTests(GeneratorTestCase):
 
 class ExampleSnapshotTests(unittest.TestCase):
     def test_checked_in_example_is_current(self) -> None:
-        example = SKILL_ROOT / "examples" / "inventory-service"
+        example = REPO_ROOT / "examples" / "inventory-service"
         manifest = json.loads((example / OUT / "manifest.json").read_text(encoding="utf-8"))
         running = f"{sys.version_info.major}.{sys.version_info.minor}"
         if manifest["tooling"]["python"] != running:

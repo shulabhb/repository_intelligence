@@ -43,8 +43,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 GENERATOR = "repository-intelligence"
-VERSION = "0.3.0"
-SCHEMA_VERSION = "2.0"
+VERSION = "0.3.1"
+SCHEMA_VERSION = "2.1"
 
 DEFAULT_OUTPUT = "docs/codebase-context"
 DEFAULT_EXPORTS = "exports"
@@ -1426,11 +1426,26 @@ def load_existing_manifest(ctx: Context) -> Optional[Dict[str, Any]]:
     return data if isinstance(data, dict) and data.get("generator") == GENERATOR else None
 
 
+def digest_map(value: Any) -> Optional[Dict[str, str]]:
+    """Read reviewed input digests from a list of {path, sha256} entries or the 2.0 path-keyed map.
+
+    Digests are written as explicit {path, sha256} entries: a file path used as a JSON key next to a
+    high-entropy value (for example "src/api.py": "<sha256>") is reported as an API key by generic
+    secret-scanner rules.
+    """
+    if isinstance(value, dict):
+        return {str(k): str(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return {str(e["path"]): str(e["sha256"]) for e in value
+                if isinstance(e, dict) and "path" in e and "sha256" in e}
+    return None
+
+
 def review_state(ctx: Context, old: Optional[Dict[str, Any]], inventory: Dict[str, Any],
                  curated_texts: Dict[str, str], now: str) -> Tuple[Dict[str, Any], Dict[str, str]]:
     current = {f["path"]: f["sha256"] for f in inventory["files"]}
     previous = (old or {}).get("curated_review", {})
-    reviewed_inputs = previous.get("reviewed_inputs")
+    reviewed_inputs = digest_map(previous.get("reviewed_inputs"))
     reviewed_files = previous.get("reviewed_files", [])
     reviewed_fp = previous.get("reviewed_source_fingerprint")
     reviewed_at = previous.get("reviewed_at_utc")
@@ -1470,7 +1485,8 @@ def review_state(ctx: Context, old: Optional[Dict[str, Any]], inventory: Dict[st
         "reviewed_source_fingerprint": reviewed_fp,
         "reviewed_at_utc": reviewed_at,
         "reviewed_files": reviewed_files,
-        "reviewed_inputs": reviewed_inputs,
+        "reviewed_inputs": (None if reviewed_inputs is None else
+                            [{"path": p, "sha256": h} for p, h in sorted(reviewed_inputs.items())]),
         "changed_inputs_since_review": changes,
         "stale_files": stale,
         "procedure": "Review curated files against cited source, update them, then run with --mark-reviewed.",

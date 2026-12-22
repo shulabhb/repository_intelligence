@@ -539,7 +539,7 @@
     }
   ],
   "generator": "repository-intelligence",
-  "generator_version": "0.3.0",
+  "generator_version": "0.3.1",
   "nodes": [
     {
       "analysis": "inventory_only",
@@ -947,6 +947,6 @@
       "symbol": "POST /items/{sku}/adjust"
     }
   ],
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "unresolved": []
 }

@@ -61,7 +61,7 @@ A pattern search reduces risk; it does not guarantee that no secrets are present
 ## Final diff
 
 1. Compare the final working tree with the initial one, including untracked and staged files.
-2. Confirm that only snapshot files, snapshot tooling and ignore rules changed. If anything else changed, report it and stop. Do not silently revert user work.
+2. Confirm that only files inside the output directory changed, plus anything the user explicitly authorized (for example an ignore rule or a ZIP in `exports/`). If anything else changed, report it and stop. Do not silently revert user work.
 3. Commit only when authorized and only task-owned paths can be staged. Never push.
 
 ## Completion report template

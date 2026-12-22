@@ -78,21 +78,60 @@
       "decisions-and-drift.md",
       "security-and-reliability.md"
     ],
-    "reviewed_inputs": {
-      ".gitignore": "0414ae05d23c75675360685e7b93cf081b7500f063c0f061adec39a6369ecc86",
-      "README.md": "390708a190a04a64eb07d44d64395036780902b593ccb4cbc65482c29bfe9394",
-      "docs/adr/0001-in-memory-storage.md": "ab3cc2d6c311d1c7597f8d6bf6acfd05947762791e755fcf20368024ae7a8972",
-      "pyproject.toml": "1a6ee955dfeb4159b00011f66dc2a0d20b6ff20a07b67fe485165ba5cc3fdc0c",
-      "src/inventory/__init__.py": "834764aa6a2b69e4e248798d2fd4207b8538001b12f7b883941fafa898ec0b50",
-      "src/inventory/__main__.py": "9ded0f8aee8d2a8620aebf98400d15f98e7081122bf9e199895f421178d01362",
-      "src/inventory/api.py": "89ef61541304d39b539ff491ff57872f3eff31882f90090336c9ae4b20a89832",
-      "src/inventory/models.py": "08340680b5ba831201b8020d85094a1be0fe87e2c242cba1ad0f127f14fc6a51",
-      "src/inventory/routing.py": "a36bda357de0f41d33f032bdf8783e99d44be29f8ecd137111c8f55508dce576",
-      "src/inventory/store.py": "958f5f8e9b681e4f68c05c94bc3d5a0a4f62e8c034573b048021189e862fc094",
-      "tests/test_store.py": "121be12763e44bdd2095181835c386456584a9d42cd07799f75fd25ba93c299a",
-      "web/package.json": "d16cdfa03be142cd6973cb727f414aa8ddbf0f35d84d641a5cdd0221f6199662",
-      "web/src/client.ts": "3357f4ff816b6efc086c7ff15f4b1019d4ac445e5ee1b5a2e8c619602a834fa4"
-    },
+    "reviewed_inputs": [
+      {
+        "path": ".gitignore",
+        "sha256": "0414ae05d23c75675360685e7b93cf081b7500f063c0f061adec39a6369ecc86"
+      },
+      {
+        "path": "README.md",
+        "sha256": "390708a190a04a64eb07d44d64395036780902b593ccb4cbc65482c29bfe9394"
+      },
+      {
+        "path": "docs/adr/0001-in-memory-storage.md",
+        "sha256": "ab3cc2d6c311d1c7597f8d6bf6acfd05947762791e755fcf20368024ae7a8972"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "1a6ee955dfeb4159b00011f66dc2a0d20b6ff20a07b67fe485165ba5cc3fdc0c"
+      },
+      {
+        "path": "src/inventory/__init__.py",
+        "sha256": "834764aa6a2b69e4e248798d2fd4207b8538001b12f7b883941fafa898ec0b50"
+      },
+      {
+        "path": "src/inventory/__main__.py",
+        "sha256": "9ded0f8aee8d2a8620aebf98400d15f98e7081122bf9e199895f421178d01362"
+      },
+      {
+        "path": "src/inventory/api.py",
+        "sha256": "89ef61541304d39b539ff491ff57872f3eff31882f90090336c9ae4b20a89832"
+      },
+      {
+        "path": "src/inventory/models.py",
+        "sha256": "08340680b5ba831201b8020d85094a1be0fe87e2c242cba1ad0f127f14fc6a51"
+      },
+      {
+        "path": "src/inventory/routing.py",
+        "sha256": "a36bda357de0f41d33f032bdf8783e99d44be29f8ecd137111c8f55508dce576"
+      },
+      {
+        "path": "src/inventory/store.py",
+        "sha256": "958f5f8e9b681e4f68c05c94bc3d5a0a4f62e8c034573b048021189e862fc094"
+      },
+      {
+        "path": "tests/test_store.py",
+        "sha256": "121be12763e44bdd2095181835c386456584a9d42cd07799f75fd25ba93c299a"
+      },
+      {
+        "path": "web/package.json",
+        "sha256": "d16cdfa03be142cd6973cb727f414aa8ddbf0f35d84d641a5cdd0221f6199662"
+      },
+      {
+        "path": "web/src/client.ts",
+        "sha256": "3357f4ff816b6efc086c7ff15f4b1019d4ac445e5ee1b5a2e8c619602a834fa4"
+      }
+    ],
     "reviewed_source_fingerprint": "df22b2dbf0fd463c313094e6a486216d316ae8e10e21efb82b5a6830fdf855d4",
     "stale_files": [],
     "status": "reviewed"
@@ -108,7 +147,7 @@
       "freshness": "reviewed",
       "ownership": "mixed",
       "path": "README.md",
-      "sha256": "9c5ae9d88e15e6122b583f5f1a4e723c34ca7e4d2aa933f0e61c842f99241884"
+      "sha256": "0444b40b4e5e7927529c661a567462e2c694295ff3f7f814f1e2fced7f1068b6"
     },
     {
       "bytes": 1954,
@@ -136,7 +175,7 @@
       "freshness": "current",
       "ownership": "generated",
       "path": "codebase-graph.json",
-      "sha256": "3e64d03bea0d9323a3ea430b5c811efcc964907be3ead401fed37705db988d2e"
+      "sha256": "6aaf2a8b93147c0f9f5cd5f861b0436302e24c978335939123188d6fd22edbb9"
     },
     {
       "bytes": 3277,
@@ -174,9 +213,9 @@
       "sha256": "8bbfa5f3c77d1c6b3a9f48197536a36e89c664c81d527eaa6ce9cf229c69bba5"
     }
   ],
-  "generated_at_utc": "2026-12-22T21:19:04Z",
+  "generated_at_utc": "2026-12-22T23:35:32Z",
   "generator": "repository-intelligence",
-  "generator_version": "0.3.0",
+  "generator_version": "0.3.1",
   "mode": "discovery",
   "nondeterministic_fields": [
     "generated_at_utc",
@@ -184,7 +223,7 @@
   ],
   "producer": "script",
   "repository": "inventory-service",
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "source": {
     "commit": null,
     "commit_state": "not_applicable",
@@ -196,7 +235,7 @@
   },
   "tooling": {
     "generator_path": "outside repository",
-    "generator_sha256": "718b30bb16ee77f470f8da31a4ae2d157a8454b1611ce0e917910dc1a63924d8",
+    "generator_sha256": "ecf9a60e80ccec35c9ff1633a8281a313f015a75fb0178222a262243facbcd47",
     "python": "3.13"
   },
   "validation": {

@@ -58,4 +58,4 @@ List test locations and frameworks as `test_present`. Note CI workflows and what
 
 ## 8. Empty and early repositories
 
-Record what exists, the stated intent (README, issues or user statements) and open questions: purpose, users, non-goals, quality priorities and constraints. Mark everything proposed as `proposed`. Do not create code, APIs or schemas.
+Record what exists, the stated intent (README and other files in the repository, or what the user tells you; external trackers only if the user explicitly authorizes them) and open questions: purpose, users, non-goals, quality priorities and constraints. Mark everything proposed as `proposed`. Do not create code, APIs or schemas.
