@@ -1,0 +1,255 @@
+{
+  "analysis": {
+    "coverage_limits": [
+      "Python: standard-library AST; calls and inheritance are name-bound inferences.",
+      "Other languages: inventory only (path, size, line count, hash); no semantic analysis.",
+      "Static inspection does not establish runtime behaviour, security or performance."
+    ],
+    "excluded_counts_by_reason": {
+      "secret_bearing": 1
+    },
+    "included_file_count": 13,
+    "languages": [
+      {
+        "analysis": "inventory_only",
+        "files": 1,
+        "language": "ignore-rules",
+        "lines": 2
+      },
+      {
+        "analysis": "inventory_only",
+        "files": 1,
+        "language": "json",
+        "lines": 6
+      },
+      {
+        "analysis": "inventory_only",
+        "files": 2,
+        "language": "markdown",
+        "lines": 27
+      },
+      {
+        "analysis": "ast",
+        "files": 7,
+        "language": "python",
+        "lines": 143
+      },
+      {
+        "analysis": "inventory_only",
+        "files": 1,
+        "language": "toml",
+        "lines": 7
+      },
+      {
+        "analysis": "inventory_only",
+        "files": 1,
+        "language": "typescript",
+        "lines": 25
+      }
+    ],
+    "listing": "filesystem walk (simple root .gitignore patterns, no negation)",
+    "max_file_bytes": 1000000,
+    "omitted_outputs": [],
+    "ownership_conflicts": [],
+    "parse_failures": [],
+    "repository_exclusions": [],
+    "secret_findings_in_sources": {
+      "by_rule": {},
+      "count": 0,
+      "note": "Source bodies are never copied into the snapshot; review these locations locally.",
+      "scanner": "builtin"
+    },
+    "unresolved_relationship_count": 0
+  },
+  "curated_review": {
+    "changed_inputs_since_review": {
+      "added": [],
+      "modified": [],
+      "removed": []
+    },
+    "procedure": "Review curated files against cited source, update them, then run with --mark-reviewed.",
+    "reviewed_at_utc": "2026-12-22T21:07:00Z",
+    "reviewed_files": [
+      "README.md",
+      "api-map.md",
+      "architectural-principles.md",
+      "architecture.md",
+      "current-state.md",
+      "decisions-and-drift.md",
+      "security-and-reliability.md"
+    ],
+    "reviewed_inputs": {
+      ".gitignore": "0414ae05d23c75675360685e7b93cf081b7500f063c0f061adec39a6369ecc86",
+      "README.md": "390708a190a04a64eb07d44d64395036780902b593ccb4cbc65482c29bfe9394",
+      "docs/adr/0001-in-memory-storage.md": "ab3cc2d6c311d1c7597f8d6bf6acfd05947762791e755fcf20368024ae7a8972",
+      "pyproject.toml": "1a6ee955dfeb4159b00011f66dc2a0d20b6ff20a07b67fe485165ba5cc3fdc0c",
+      "src/inventory/__init__.py": "834764aa6a2b69e4e248798d2fd4207b8538001b12f7b883941fafa898ec0b50",
+      "src/inventory/__main__.py": "9ded0f8aee8d2a8620aebf98400d15f98e7081122bf9e199895f421178d01362",
+      "src/inventory/api.py": "89ef61541304d39b539ff491ff57872f3eff31882f90090336c9ae4b20a89832",
+      "src/inventory/models.py": "08340680b5ba831201b8020d85094a1be0fe87e2c242cba1ad0f127f14fc6a51",
+      "src/inventory/routing.py": "a36bda357de0f41d33f032bdf8783e99d44be29f8ecd137111c8f55508dce576",
+      "src/inventory/store.py": "958f5f8e9b681e4f68c05c94bc3d5a0a4f62e8c034573b048021189e862fc094",
+      "tests/test_store.py": "121be12763e44bdd2095181835c386456584a9d42cd07799f75fd25ba93c299a",
+      "web/package.json": "d16cdfa03be142cd6973cb727f414aa8ddbf0f35d84d641a5cdd0221f6199662",
+      "web/src/client.ts": "3357f4ff816b6efc086c7ff15f4b1019d4ac445e5ee1b5a2e8c619602a834fa4"
+    },
+    "reviewed_source_fingerprint": "df22b2dbf0fd463c313094e6a486216d316ae8e10e21efb82b5a6830fdf855d4",
+    "stale_files": [],
+    "status": "reviewed"
+  },
+  "depth": "standard",
+  "environment_dependent_fields": [
+    "tooling.python",
+    "validation"
+  ],
+  "files": [
+    {
+      "bytes": 2611,
+      "freshness": "reviewed",
+      "ownership": "mixed",
+      "path": "README.md",
+      "sha256": "9c5ae9d88e15e6122b583f5f1a4e723c34ca7e4d2aa933f0e61c842f99241884"
+    },
+    {
+      "bytes": 1954,
+      "freshness": "reviewed",
+      "ownership": "mixed",
+      "path": "api-map.md",
+      "sha256": "7038a1c0c5e3649f99c96fba0bd58fc306c0cec40a47064b70907291d8f8262f"
+    },
+    {
+      "bytes": 1249,
+      "freshness": "reviewed",
+      "ownership": "curated",
+      "path": "architectural-principles.md",
+      "sha256": "90890b8d6f32656c9570fb47556eadbea9804bd2622a2d013275905a1a007511"
+    },
+    {
+      "bytes": 2270,
+      "freshness": "reviewed",
+      "ownership": "curated",
+      "path": "architecture.md",
+      "sha256": "db1aee4ca7f3546547bb39c9be05072b935215271e934e273d0ded0dd766847b"
+    },
+    {
+      "bytes": 22519,
+      "freshness": "current",
+      "ownership": "generated",
+      "path": "codebase-graph.json",
+      "sha256": "3e64d03bea0d9323a3ea430b5c811efcc964907be3ead401fed37705db988d2e"
+    },
+    {
+      "bytes": 3277,
+      "freshness": "reviewed",
+      "ownership": "mixed",
+      "path": "current-state.md",
+      "sha256": "80ac3e73a7223440ee60601198eb84ee2afd24ada395949b94495926c32d1c43"
+    },
+    {
+      "bytes": 1273,
+      "freshness": "reviewed",
+      "ownership": "curated",
+      "path": "decisions-and-drift.md",
+      "sha256": "32d28cd5afa66e7bb7aaebf033e7daa53574f3a9d4354117892714556050b2c0"
+    },
+    {
+      "bytes": 1080,
+      "freshness": "current",
+      "ownership": "generated",
+      "path": "diagrams/component-dependencies.mmd",
+      "sha256": "82fd92a5d04f019033d24e42633028c45aa24ec3174bd0d47e7456c03b3ac430"
+    },
+    {
+      "bytes": 656,
+      "freshness": "current",
+      "ownership": "generated",
+      "path": "repository-tree.txt",
+      "sha256": "e5f06fc1d7ab4d9f41f132cdfe7dd4691b954a71a0eac273bcf1173a042587de"
+    },
+    {
+      "bytes": 1402,
+      "freshness": "reviewed",
+      "ownership": "curated",
+      "path": "security-and-reliability.md",
+      "sha256": "8bbfa5f3c77d1c6b3a9f48197536a36e89c664c81d527eaa6ce9cf229c69bba5"
+    }
+  ],
+  "generated_at_utc": "2026-12-22T21:19:04Z",
+  "generator": "repository-intelligence",
+  "generator_version": "0.3.0",
+  "mode": "discovery",
+  "nondeterministic_fields": [
+    "generated_at_utc",
+    "curated_review.reviewed_at_utc"
+  ],
+  "producer": "script",
+  "repository": "inventory-service",
+  "schema_version": "2.0",
+  "source": {
+    "commit": null,
+    "commit_state": "not_applicable",
+    "dirty": null,
+    "dirty_scope_summary": {},
+    "fingerprint_scope": "sha256 over sorted 'path NUL sha256' lines of included files; excludes snapshot output, exports and the generator itself",
+    "input_fingerprint_sha256": "df22b2dbf0fd463c313094e6a486216d316ae8e10e21efb82b5a6830fdf855d4",
+    "vcs": "none"
+  },
+  "tooling": {
+    "generator_path": "outside repository",
+    "generator_sha256": "718b30bb16ee77f470f8da31a4ae2d157a8454b1611ce0e917910dc1a63924d8",
+    "python": "3.13"
+  },
+  "validation": {
+    "checks": [
+      {
+        "detail": "all JSON outputs parse",
+        "name": "json_parse",
+        "status": "pass",
+        "tool": "python json"
+      },
+      {
+        "detail": "39 nodes, 51 edges, 0 duplicate IDs, 0 dangling edges",
+        "name": "graph_integrity",
+        "status": "pass",
+        "tool": "builtin"
+      },
+      {
+        "detail": "all cited repository paths exist",
+        "name": "curated_references",
+        "status": "pass",
+        "tool": "builtin"
+      },
+      {
+        "detail": "no unmanaged files would be overwritten",
+        "name": "ownership",
+        "status": "pass",
+        "tool": "builtin"
+      },
+      {
+        "detail": "10 files scanned; pattern scan reduces risk but is not a guarantee",
+        "name": "secret_scan_builtin",
+        "status": "pass",
+        "tool": "builtin patterns"
+      },
+      {
+        "detail": "gitleaks not found on PATH",
+        "name": "secret_scan_gitleaks",
+        "status": "skipped",
+        "tool": "gitleaks"
+      },
+      {
+        "detail": "structural check only; this is not a full parse",
+        "name": "mermaid_structure",
+        "status": "pass",
+        "tool": "builtin"
+      },
+      {
+        "detail": "mmdc not found on PATH; syntax not parser-validated",
+        "name": "mermaid_cli",
+        "status": "skipped",
+        "tool": "mmdc"
+      }
+    ],
+    "status": "partial"
+  }
+}

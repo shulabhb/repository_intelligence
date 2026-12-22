@@ -1,0 +1,952 @@
+{
+  "coverage": [
+    {
+      "analysis": "inventory_only",
+      "files": 1,
+      "language": "ignore-rules"
+    },
+    {
+      "analysis": "inventory_only",
+      "files": 1,
+      "language": "json"
+    },
+    {
+      "analysis": "inventory_only",
+      "files": 2,
+      "language": "markdown"
+    },
+    {
+      "analysis": "ast",
+      "calls_resolved": 18,
+      "calls_seen": 43,
+      "files": 7,
+      "language": "python",
+      "not_resolved": [
+        "attribute calls on objects",
+        "dynamic dispatch and reflection",
+        "framework dependency injection",
+        "importlib and runtime imports"
+      ],
+      "parse_failures": 0,
+      "parser": "python-ast 3.13",
+      "relationships": {
+        "calls": "inferred (direct name or imported-module attribute calls only)",
+        "defines": "verified_static",
+        "handled_by": "inferred (route decorator convention)",
+        "imports": "verified_static (first-party modules resolved by path)",
+        "inherits": "inferred (name-bound base classes only)"
+      }
+    },
+    {
+      "analysis": "inventory_only",
+      "files": 1,
+      "language": "toml"
+    },
+    {
+      "analysis": "inventory_only",
+      "files": 1,
+      "language": "typescript"
+    }
+  ],
+  "edges": [
+    {
+      "evidence": "verified_static",
+      "lines": [
+        3
+      ],
+      "source": "file:src/inventory/__init__.py",
+      "target": "file:src/inventory/models.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        4
+      ],
+      "source": "file:src/inventory/__init__.py",
+      "target": "file:src/inventory/store.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        15
+      ],
+      "source": "file:src/inventory/__main__.py",
+      "target": "py:src/inventory/__main__.py::main",
+      "type": "calls"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        7
+      ],
+      "source": "file:src/inventory/__main__.py",
+      "target": "py:src/inventory/__main__.py::main",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        4
+      ],
+      "source": "file:src/inventory/__main__.py",
+      "target": "file:src/inventory/api.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        7
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/routing.py::Router",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        8
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/store.py::InMemoryStore",
+      "type": "calls"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        28
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/api.py::adjust_item",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        21
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/api.py::create_item",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        16
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/api.py::list_items",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        11
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "py:src/inventory/api.py::serialize",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        3
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "file:src/inventory/models.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        4
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "file:src/inventory/routing.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        5
+      ],
+      "source": "file:src/inventory/api.py",
+      "target": "file:src/inventory/store.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        5
+      ],
+      "source": "file:src/inventory/models.py",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        6
+      ],
+      "source": "file:src/inventory/routing.py",
+      "target": "py:src/inventory/routing.py::Router",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        6
+      ],
+      "source": "file:src/inventory/store.py",
+      "target": "py:src/inventory/store.py::InMemoryStore",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        3
+      ],
+      "source": "file:src/inventory/store.py",
+      "target": "file:src/inventory/models.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        7
+      ],
+      "source": "file:tests/test_store.py",
+      "target": "py:tests/test_store.py::StoreTests",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        3
+      ],
+      "source": "file:tests/test_store.py",
+      "target": "file:src/inventory/models.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        4
+      ],
+      "source": "file:tests/test_store.py",
+      "target": "file:src/inventory/store.py",
+      "type": "imports"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        8
+      ],
+      "source": "py:src/inventory/__main__.py::main",
+      "target": "py:src/inventory/api.py::create_item",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        9
+      ],
+      "source": "py:src/inventory/__main__.py::main",
+      "target": "py:src/inventory/api.py::list_items",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        29
+      ],
+      "source": "py:src/inventory/api.py::adjust_item",
+      "target": "py:src/inventory/api.py::serialize",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        24
+      ],
+      "source": "py:src/inventory/api.py::create_item",
+      "target": "py:src/inventory/api.py::serialize",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        22
+      ],
+      "source": "py:src/inventory/api.py::create_item",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        17
+      ],
+      "source": "py:src/inventory/api.py::list_items",
+      "target": "py:src/inventory/api.py::serialize",
+      "type": "calls"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        10
+      ],
+      "source": "py:src/inventory/models.py::Item",
+      "target": "py:src/inventory/models.py::Item.with_quantity",
+      "type": "defines"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        13
+      ],
+      "source": "py:src/inventory/models.py::Item.with_quantity",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "calls"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        9
+      ],
+      "source": "py:src/inventory/routing.py::Router",
+      "target": "py:src/inventory/routing.py::Router.__init__",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        12
+      ],
+      "source": "py:src/inventory/routing.py::Router",
+      "target": "py:src/inventory/routing.py::Router._register",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        25
+      ],
+      "source": "py:src/inventory/routing.py::Router",
+      "target": "py:src/inventory/routing.py::Router.dispatch",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        19
+      ],
+      "source": "py:src/inventory/routing.py::Router",
+      "target": "py:src/inventory/routing.py::Router.get",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        22
+      ],
+      "source": "py:src/inventory/routing.py::Router",
+      "target": "py:src/inventory/routing.py::Router.post",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        9
+      ],
+      "source": "py:src/inventory/store.py::InMemoryStore",
+      "target": "py:src/inventory/store.py::InMemoryStore.__init__",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        12
+      ],
+      "source": "py:src/inventory/store.py::InMemoryStore",
+      "target": "py:src/inventory/store.py::InMemoryStore.add",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        20
+      ],
+      "source": "py:src/inventory/store.py::InMemoryStore",
+      "target": "py:src/inventory/store.py::InMemoryStore.adjust",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        17
+      ],
+      "source": "py:src/inventory/store.py::InMemoryStore",
+      "target": "py:src/inventory/store.py::InMemoryStore.get",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        26
+      ],
+      "source": "py:src/inventory/store.py::InMemoryStore",
+      "target": "py:src/inventory/store.py::InMemoryStore.list",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        8
+      ],
+      "source": "py:tests/test_store.py::StoreTests",
+      "target": "py:tests/test_store.py::StoreTests.test_add_and_get",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        13
+      ],
+      "source": "py:tests/test_store.py::StoreTests",
+      "target": "py:tests/test_store.py::StoreTests.test_duplicate_sku_rejected",
+      "type": "defines"
+    },
+    {
+      "evidence": "verified_static",
+      "lines": [
+        19
+      ],
+      "source": "py:tests/test_store.py::StoreTests",
+      "target": "py:tests/test_store.py::StoreTests.test_negative_quantity_rejected",
+      "type": "defines"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        10,
+        11
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_add_and_get",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        9
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_add_and_get",
+      "target": "py:src/inventory/store.py::InMemoryStore",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        15,
+        17
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_duplicate_sku_rejected",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        14
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_duplicate_sku_rejected",
+      "target": "py:src/inventory/store.py::InMemoryStore",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        21
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_negative_quantity_rejected",
+      "target": "py:src/inventory/models.py::Item",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        20
+      ],
+      "source": "py:tests/test_store.py::StoreTests.test_negative_quantity_rejected",
+      "target": "py:src/inventory/store.py::InMemoryStore",
+      "type": "calls"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        15
+      ],
+      "source": "route:GET /items -> src/inventory/api.py::list_items",
+      "target": "py:src/inventory/api.py::list_items",
+      "type": "handled_by"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        20
+      ],
+      "source": "route:POST /items -> src/inventory/api.py::create_item",
+      "target": "py:src/inventory/api.py::create_item",
+      "type": "handled_by"
+    },
+    {
+      "evidence": "inferred",
+      "lines": [
+        27
+      ],
+      "source": "route:POST /items/{sku}/adjust -> src/inventory/api.py::adjust_item",
+      "target": "py:src/inventory/api.py::adjust_item",
+      "type": "handled_by"
+    }
+  ],
+  "external_modules": [
+    {
+      "classification": "stdlib",
+      "importers": 1,
+      "name": "dataclasses"
+    },
+    {
+      "classification": "stdlib",
+      "importers": 1,
+      "name": "json"
+    },
+    {
+      "classification": "stdlib",
+      "importers": 1,
+      "name": "sys"
+    },
+    {
+      "classification": "stdlib",
+      "importers": 3,
+      "name": "typing"
+    },
+    {
+      "classification": "stdlib",
+      "importers": 1,
+      "name": "unittest"
+    }
+  ],
+  "generator": "repository-intelligence",
+  "generator_version": "0.3.0",
+  "nodes": [
+    {
+      "analysis": "inventory_only",
+      "category": "config",
+      "id": "file:.gitignore",
+      "kind": "file",
+      "language": "ignore-rules",
+      "lines": 2,
+      "path": ".gitignore"
+    },
+    {
+      "analysis": "inventory_only",
+      "category": "docs",
+      "id": "file:README.md",
+      "kind": "file",
+      "language": "markdown",
+      "lines": 14,
+      "path": "README.md"
+    },
+    {
+      "analysis": "inventory_only",
+      "category": "docs",
+      "id": "file:docs/adr/0001-in-memory-storage.md",
+      "kind": "file",
+      "language": "markdown",
+      "lines": 13,
+      "path": "docs/adr/0001-in-memory-storage.md"
+    },
+    {
+      "analysis": "inventory_only",
+      "category": "config",
+      "id": "file:pyproject.toml",
+      "kind": "file",
+      "language": "toml",
+      "lines": 7,
+      "path": "pyproject.toml"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "id": "file:src/inventory/__init__.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 6,
+      "path": "src/inventory/__init__.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "entry_point": true,
+      "id": "file:src/inventory/__main__.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 15,
+      "path": "src/inventory/__main__.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "id": "file:src/inventory/api.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 29,
+      "path": "src/inventory/api.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "id": "file:src/inventory/models.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 13,
+      "path": "src/inventory/models.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "id": "file:src/inventory/routing.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 26,
+      "path": "src/inventory/routing.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "source",
+      "id": "file:src/inventory/store.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 27,
+      "path": "src/inventory/store.py"
+    },
+    {
+      "analysis": "ast",
+      "category": "test",
+      "entry_point": true,
+      "id": "file:tests/test_store.py",
+      "kind": "file",
+      "language": "python",
+      "lines": 27,
+      "path": "tests/test_store.py"
+    },
+    {
+      "analysis": "inventory_only",
+      "category": "config",
+      "id": "file:web/package.json",
+      "kind": "file",
+      "language": "json",
+      "lines": 6,
+      "path": "web/package.json"
+    },
+    {
+      "analysis": "inventory_only",
+      "category": "source",
+      "id": "file:web/src/client.ts",
+      "kind": "file",
+      "language": "typescript",
+      "lines": 25,
+      "path": "web/src/client.ts"
+    },
+    {
+      "id": "py:src/inventory/__main__.py::main",
+      "kind": "function",
+      "language": "python",
+      "path": "src/inventory/__main__.py",
+      "span": [
+        7,
+        11
+      ],
+      "symbol": "main"
+    },
+    {
+      "id": "py:src/inventory/api.py::adjust_item",
+      "kind": "function",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        28,
+        29
+      ],
+      "symbol": "adjust_item"
+    },
+    {
+      "id": "py:src/inventory/api.py::create_item",
+      "kind": "function",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        21,
+        24
+      ],
+      "symbol": "create_item"
+    },
+    {
+      "id": "py:src/inventory/api.py::list_items",
+      "kind": "function",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        16,
+        17
+      ],
+      "symbol": "list_items"
+    },
+    {
+      "id": "py:src/inventory/api.py::serialize",
+      "kind": "function",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        11,
+        12
+      ],
+      "symbol": "serialize"
+    },
+    {
+      "id": "py:src/inventory/models.py::Item",
+      "kind": "class",
+      "language": "python",
+      "path": "src/inventory/models.py",
+      "span": [
+        5,
+        13
+      ],
+      "symbol": "Item"
+    },
+    {
+      "id": "py:src/inventory/models.py::Item.with_quantity",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/models.py",
+      "span": [
+        10,
+        13
+      ],
+      "symbol": "Item.with_quantity"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router",
+      "kind": "class",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        6,
+        26
+      ],
+      "symbol": "Router"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router.__init__",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        9,
+        10
+      ],
+      "symbol": "Router.__init__"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router._register",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        12,
+        17
+      ],
+      "symbol": "Router._register"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router.dispatch",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        25,
+        26
+      ],
+      "symbol": "Router.dispatch"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router.get",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        19,
+        20
+      ],
+      "symbol": "Router.get"
+    },
+    {
+      "id": "py:src/inventory/routing.py::Router.post",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/routing.py",
+      "span": [
+        22,
+        23
+      ],
+      "symbol": "Router.post"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore",
+      "kind": "class",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        6,
+        27
+      ],
+      "symbol": "InMemoryStore"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore.__init__",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        9,
+        10
+      ],
+      "symbol": "InMemoryStore.__init__"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore.add",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        12,
+        15
+      ],
+      "symbol": "InMemoryStore.add"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore.adjust",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        20,
+        24
+      ],
+      "symbol": "InMemoryStore.adjust"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore.get",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        17,
+        18
+      ],
+      "symbol": "InMemoryStore.get"
+    },
+    {
+      "id": "py:src/inventory/store.py::InMemoryStore.list",
+      "kind": "method",
+      "language": "python",
+      "path": "src/inventory/store.py",
+      "span": [
+        26,
+        27
+      ],
+      "symbol": "InMemoryStore.list"
+    },
+    {
+      "id": "py:tests/test_store.py::StoreTests",
+      "kind": "class",
+      "language": "python",
+      "path": "tests/test_store.py",
+      "span": [
+        7,
+        23
+      ],
+      "symbol": "StoreTests"
+    },
+    {
+      "id": "py:tests/test_store.py::StoreTests.test_add_and_get",
+      "kind": "method",
+      "language": "python",
+      "path": "tests/test_store.py",
+      "span": [
+        8,
+        11
+      ],
+      "symbol": "StoreTests.test_add_and_get"
+    },
+    {
+      "id": "py:tests/test_store.py::StoreTests.test_duplicate_sku_rejected",
+      "kind": "method",
+      "language": "python",
+      "path": "tests/test_store.py",
+      "span": [
+        13,
+        17
+      ],
+      "symbol": "StoreTests.test_duplicate_sku_rejected"
+    },
+    {
+      "id": "py:tests/test_store.py::StoreTests.test_negative_quantity_rejected",
+      "kind": "method",
+      "language": "python",
+      "path": "tests/test_store.py",
+      "span": [
+        19,
+        23
+      ],
+      "symbol": "StoreTests.test_negative_quantity_rejected"
+    },
+    {
+      "id": "route:GET /items -> src/inventory/api.py::list_items",
+      "kind": "route",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        15,
+        15
+      ],
+      "symbol": "GET /items"
+    },
+    {
+      "id": "route:POST /items -> src/inventory/api.py::create_item",
+      "kind": "route",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        20,
+        20
+      ],
+      "symbol": "POST /items"
+    },
+    {
+      "id": "route:POST /items/{sku}/adjust -> src/inventory/api.py::adjust_item",
+      "kind": "route",
+      "language": "python",
+      "path": "src/inventory/api.py",
+      "span": [
+        27,
+        27
+      ],
+      "symbol": "POST /items/{sku}/adjust"
+    }
+  ],
+  "schema_version": "2.0",
+  "unresolved": []
+}

@@ -1,0 +1,21 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.Rhistory
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Snapshot exports (may contain repository details; never commit)
+exports/
+
+# Local environment files
+.env
+.env.*
+# Harmless placeholder that demonstrates secret-bearing exclusion in the example
+!examples/inventory-service/.env.example
