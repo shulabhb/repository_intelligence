@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/shulabhb/repository_intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/shulabhb/repository_intelligence/actions/workflows/tests.yml)
 
-An agent skill that turns any repository into a short, evidence-backed briefing that both people and AI agents can trust. No Python, scripts or packages are needed; your coding agent does the work.
+Persistent architectural memory for AI coding agents. Source-backed codebase intelligence, architectural drift detection and portable context. Stack-independent, skill-first and open source.
 
 Source: [github.com/shulabhb/repository_intelligence](https://github.com/shulabhb/repository_intelligence)
 
